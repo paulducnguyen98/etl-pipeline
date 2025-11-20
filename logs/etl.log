@@ -1,0 +1,352 @@
+def audit_log(engine, table, count):
+    engine.execute(
+        f"INSERT INTO etl_audit (table_name, record_count) VALUES ('{table}', {count})"
+    )
+2025-06-27 01:22:42,249 ETL Process completed successfully
+2025-06-27 07:28:48,152 Error loading data to bu: (pyodbc.ProgrammingError) ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Could not drop object 'bu' because it is referenced by a FOREIGN KEY constraint. (3726) (SQLExecDirectW)")
+[SQL: 
+DROP TABLE bu]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-06-27 07:29:52,998 Error loading data to bu: (pyodbc.ProgrammingError) ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot truncate table 'bu' because it is being referenced by a FOREIGN KEY constraint. (4712) (SQLExecDirectW)")
+[SQL: TRUNCATE TABLE bu]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-06-27 07:30:25,904 Error loading data to bu: (pyodbc.ProgrammingError) ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot truncate table 'bu' because it is being referenced by a FOREIGN KEY constraint. (4712) (SQLExecDirectW)")
+[SQL: TRUNCATE TABLE bu]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-06-27 07:31:43,655 Deleted all records from bu table
+2025-06-27 07:31:43,689 Successfully loaded 3 records to bu table (deleted and inserted)
+2025-06-27 07:31:43,690 Loaded 3 BU records
+2025-06-27 07:31:43,701 Deleted all records from staff_level table
+2025-06-27 07:31:43,711 Successfully loaded 5 records to staff_level table (deleted and inserted)
+2025-06-27 07:31:43,711 Loaded 5 Staff Level records
+2025-06-27 07:31:43,722 Deleted all records from tech_group table
+2025-06-27 07:31:43,734 Successfully loaded 4 records to tech_group table (deleted and inserted)
+2025-06-27 07:31:43,734 Loaded 4 Tech Group records
+2025-06-27 07:31:43,765 Successfully loaded 12 records to employee table (appended)
+2025-06-27 07:31:43,765 Loaded 12 Employee records
+2025-06-27 07:31:43,765 ETL Process completed successfully
+2025-06-27 07:34:23,294 Deleted all records from bu table
+2025-06-27 07:34:23,326 Successfully loaded 3 records to bu table (deleted and inserted)
+2025-06-27 07:34:23,326 Loaded 3 BU records
+2025-06-27 07:34:23,333 Deleted all records from staff_level table
+2025-06-27 07:34:23,343 Successfully loaded 5 records to staff_level table (deleted and inserted)
+2025-06-27 07:34:23,343 Loaded 5 Staff Level records
+2025-06-27 07:34:23,349 Deleted all records from tech_group table
+2025-06-27 07:34:23,359 Successfully loaded 4 records to tech_group table (deleted and inserted)
+2025-06-27 07:34:23,360 Loaded 4 Tech Group records
+2025-06-27 07:34:23,391 Error loading data to employee: (pyodbc.IntegrityError) ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Violation of UNIQUE KEY constraint 'UQ__employee__A9D10534FE87C809'. Cannot insert duplicate key in object 'dbo.employee'. The duplicate key value is (emp001@company.com). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The statement has been terminated. (3621)")
+[SQL: INSERT INTO employee (employee_id, full_name, [BUKey], [StaffLevelKey], [TechGroupKey], role, [Email], [PhoneNumber], [HireDate], [TerminationDate], [IsActive], [CreateDate], [LastModifiedDate]) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?), (?, ?,  ... 342 characters truncated ...  ?, ?, ?, ?, ?, ?), (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?), (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]
+[parameters: ('EMP001', 'Nguy\u1ec5n V\u0103n A', None, None, None, 'BU01', 'emp001@company.com', None, datetime.datetime(2025, 6, 26, 15, 56, 10, 850000), None, 1, datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), 'EMP002', 'Tr\u1ea7n Th\u1ecb B', None, None, None, 'BU01', 'emp002@company.com', None, datetime.datetime(2025, 6, 26, 15, 56, 10, 856666), None, 1, datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), 'EMP003', 'Ph\u1ea1m Th\u1ecb Dung', None, None, None, 'BU01', 'emp003@company.com', None, datetime.datetime(2025, 6, 26, 15, 56, 10, 856666), None, 1, datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), 'EMP004', 'H\u1ed3 Th\u1ecb G', None, None, None, 'BU01', 'emp004@company.com', None, datetime.datetime(2025, 6, 26, 15, 56, 10, 856666), None, 1 ... 56 parameters truncated ... None, None, None, 'BU02', 'emp009@company.com', None, datetime.datetime(2025, 6, 26, 15, 56, 10, 866666), None, 1, datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), 'EMP010', 'Võ V\u0103n H', None, None, None, 'BU02', 'emp010@company.com', None, datetime.datetime(2025, 6, 26, 15, 56, 10, 866666), None, 1, datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), 'EMP011', 'Võ V\u0103n H 1', None, None, None, 'BU02', 'emp011@company.com', None, datetime.datetime(2025, 6, 26, 15, 56, 10, 866666), None, 1, datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), 'EMP012', 'Võ V\u0103n H 2', None, None, None, 'BU02', 'emp012@company.com', None, datetime.datetime(2025, 6, 26, 15, 56, 10, 870000), None, 1, datetime.datetime(2025, 6, 27, 7, 34, 23, 154401), datetime.datetime(2025, 6, 27, 7, 34, 23, 154401))]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-06-27 07:37:17,585 Successfully loaded 3 records to bu table (deleted and inserted)
+2025-06-27 07:37:17,586 Loaded 3 BU records
+2025-06-27 07:37:17,602 Successfully loaded 5 records to staff_level table (deleted and inserted)
+2025-06-27 07:37:17,603 Loaded 5 Staff Level records
+2025-06-27 07:37:17,620 Successfully loaded 4 records to tech_group table (deleted and inserted)
+2025-06-27 07:37:17,621 Loaded 4 Tech Group records
+2025-06-27 07:37:17,680 Successfully upserted 12 employee records
+2025-06-27 07:37:17,713 Loaded 12 Employee records
+2025-06-27 07:37:17,717 ETL Process completed successfully
+2025-06-27 07:37:25,536 Successfully loaded 3 records to bu table (deleted and inserted)
+2025-06-27 07:37:25,536 Loaded 3 BU records
+2025-06-27 07:37:25,600 Successfully loaded 5 records to staff_level table (deleted and inserted)
+2025-06-27 07:37:25,600 Loaded 5 Staff Level records
+2025-06-27 07:37:25,635 Successfully loaded 4 records to tech_group table (deleted and inserted)
+2025-06-27 07:37:25,636 Loaded 4 Tech Group records
+2025-06-27 07:37:25,669 Successfully upserted 12 employee records
+2025-06-27 07:37:25,670 Loaded 12 Employee records
+2025-06-27 07:37:25,671 ETL Process completed successfully
+2025-06-27 07:37:29,102 Successfully loaded 3 records to bu table (deleted and inserted)
+2025-06-27 07:37:29,102 Loaded 3 BU records
+2025-06-27 07:37:29,114 Successfully loaded 5 records to staff_level table (deleted and inserted)
+2025-06-27 07:37:29,115 Loaded 5 Staff Level records
+2025-06-27 07:37:29,129 Successfully loaded 4 records to tech_group table (deleted and inserted)
+2025-06-27 07:37:29,129 Loaded 4 Tech Group records
+2025-06-27 07:37:29,171 Successfully upserted 12 employee records
+2025-06-27 07:37:29,172 Loaded 12 Employee records
+2025-06-27 07:37:29,173 ETL Process completed successfully
+2025-06-27 07:45:03,526 Error loading data to SkillLevelReference: (pyodbc.IntegrityError) ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Violation of UNIQUE KEY constraint 'UQ__SkillLev__2053D12C7C8D1926'. Cannot insert duplicate key in object 'dbo.SkillLevelReference'. The duplicate key value is (Beginner). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The statement has been terminated. (3621)")
+[SQL: INSERT INTO [SkillLevelReference] ([SkillLevelName], [SortOrder]) VALUES (?, ?), (?, ?), (?, ?), (?, ?)]
+[parameters: ('Beginner', 1, 'Intermediate', 2, 'Advanced', 3, 'Expert', 4)]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-06-27 07:46:33,451 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 07:46:33,452 Loaded 7 SkillLevelReference records
+2025-06-27 07:46:33,473 Successfully loaded 3 records to bu table (deleted and inserted)
+2025-06-27 07:46:33,473 Loaded 3 BU records
+2025-06-27 07:46:33,488 Successfully loaded 4 records to staff_level table (deleted and inserted)
+2025-06-27 07:46:33,489 Loaded 4 Staff Level records
+2025-06-27 07:46:33,502 Successfully loaded 4 records to tech_group table (deleted and inserted)
+2025-06-27 07:46:33,502 Loaded 4 Tech Group records
+2025-06-27 07:46:33,519 Error loading data to skill: (pyodbc.IntegrityError) ('23000', '[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The DELETE statement conflicted with the REFERENCE constraint "FK_training_course_skill". The conflict occurred in database "NdsEdwDB", table "dbo.training_course", column \'SkillKey\'. (547) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The statement has been terminated. (3621)')
+[SQL: DELETE FROM skill]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-06-27 07:48:27,618 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 07:48:27,619 Loaded 7 SkillLevelReference records
+2025-06-27 07:48:27,634 Successfully loaded 3 records to bu table (deleted and inserted)
+2025-06-27 07:48:27,635 Loaded 3 BU records
+2025-06-27 07:48:27,649 Successfully loaded 4 records to staff_level table (deleted and inserted)
+2025-06-27 07:48:27,649 Loaded 4 Staff Level records
+2025-06-27 07:48:27,664 Successfully loaded 4 records to tech_group table (deleted and inserted)
+2025-06-27 07:48:27,665 Loaded 4 Tech Group records
+2025-06-27 07:48:27,683 Error loading data to skill: (pyodbc.IntegrityError) ('23000', '[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The DELETE statement conflicted with the REFERENCE constraint "FK_training_course_skill". The conflict occurred in database "NdsEdwDB", table "dbo.training_course", column \'SkillKey\'. (547) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The statement has been terminated. (3621)')
+[SQL: DELETE FROM skill WHERE skill_id IN ('SK_JAVA', 'SK_SPRING', 'SK_SQL', 'SK_REACT', 'SK_PM', 'SK_COMM')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-06-27 07:50:01,562 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 07:50:01,562 Loaded 7 SkillLevelReference records
+2025-06-27 07:50:01,579 Successfully loaded 3 records to bu table (deleted and inserted)
+2025-06-27 07:50:01,580 Loaded 3 BU records
+2025-06-27 07:50:01,593 Successfully loaded 4 records to staff_level table (deleted and inserted)
+2025-06-27 07:50:01,594 Loaded 4 Staff Level records
+2025-06-27 07:50:01,605 Successfully loaded 4 records to tech_group table (deleted and inserted)
+2025-06-27 07:50:01,606 Loaded 4 Tech Group records
+2025-06-27 07:50:01,615 No new skills to insert - all skills already exist
+2025-06-27 07:50:01,616 Loaded 6 Skill records
+2025-06-27 07:50:01,675 Successfully upserted 12 employee records
+2025-06-27 07:50:01,676 Loaded 12 Employee records
+2025-06-27 07:50:01,677 ETL Process completed successfully
+2025-06-27 07:55:01,640 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 07:55:01,641 Loaded 7 SkillLevelReference records
+2025-06-27 07:55:01,649 Error loading data to bu: (pyodbc.IntegrityError) ('23000', '[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The DELETE statement conflicted with the REFERENCE constraint "FK_employee_bu". The conflict occurred in database "NdsEdwDB", table "dbo.employee", column \'BUKey\'. (547) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The statement has been terminated. (3621)')
+[SQL: DELETE FROM bu]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-06-27 07:57:03,722 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 07:57:03,723 Loaded 7 SkillLevelReference records
+2025-06-27 07:57:03,729 No new bu records to insert - all records already exist
+2025-06-27 07:57:03,730 Loaded 3 BU records
+2025-06-27 07:57:03,735 No new staff_level records to insert - all records already exist
+2025-06-27 07:57:03,736 Loaded 4 Staff Level records
+2025-06-27 07:57:03,740 No new tech_group records to insert - all records already exist
+2025-06-27 07:57:03,741 Loaded 4 Tech Group records
+2025-06-27 07:57:03,746 No new skill records to insert - all records already exist
+2025-06-27 07:57:03,747 Loaded 6 Skill records
+2025-06-27 07:57:03,809 Successfully upserted 12 employee records
+2025-06-27 07:57:03,810 Loaded 12 Employee records
+2025-06-27 07:57:03,811 ETL Process completed successfully
+2025-06-27 08:01:07,979 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:01:07,980 Loaded 7 SkillLevelReference records
+2025-06-27 08:01:07,984 No new bu records to insert - all records already exist
+2025-06-27 08:01:07,985 Loaded 3 BU records
+2025-06-27 08:01:07,989 No new staff_level records to insert - all records already exist
+2025-06-27 08:01:07,990 Loaded 4 Staff Level records
+2025-06-27 08:01:07,995 No new tech_group records to insert - all records already exist
+2025-06-27 08:01:07,996 Loaded 4 Tech Group records
+2025-06-27 08:01:08,003 No new skill records to insert - all records already exist
+2025-06-27 08:01:08,004 Loaded 6 Skill records
+2025-06-27 08:01:08,048 Successfully loaded 12 employee records (first time)
+2025-06-27 08:01:08,049 Loaded 12 Employee records
+2025-06-27 08:01:08,050 ETL Process completed successfully
+2025-06-27 08:01:25,689 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:01:25,690 Loaded 7 SkillLevelReference records
+2025-06-27 08:01:25,693 No new bu records to insert - all records already exist
+2025-06-27 08:01:25,693 Loaded 3 BU records
+2025-06-27 08:01:25,696 No new staff_level records to insert - all records already exist
+2025-06-27 08:01:25,697 Loaded 4 Staff Level records
+2025-06-27 08:01:25,700 No new tech_group records to insert - all records already exist
+2025-06-27 08:01:25,700 Loaded 4 Tech Group records
+2025-06-27 08:01:25,704 No new skill records to insert - all records already exist
+2025-06-27 08:01:25,705 Loaded 6 Skill records
+2025-06-27 08:01:25,745 Successfully upserted 12 employee records
+2025-06-27 08:01:25,746 Loaded 12 Employee records
+2025-06-27 08:01:25,746 ETL Process completed successfully
+2025-06-27 08:06:08,846 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:06:08,847 Loaded 7 SkillLevelReference records
+2025-06-27 08:06:08,852 No new bu records to insert - all records already exist
+2025-06-27 08:06:08,853 Loaded 3 BU records
+2025-06-27 08:06:08,857 No new staff_level records to insert - all records already exist
+2025-06-27 08:06:08,858 Loaded 4 Staff Level records
+2025-06-27 08:06:08,863 No new tech_group records to insert - all records already exist
+2025-06-27 08:06:08,864 Loaded 4 Tech Group records
+2025-06-27 08:06:08,869 No new skill records to insert - all records already exist
+2025-06-27 08:06:08,870 Loaded 6 Skill records
+2025-06-27 08:06:08,948 Successfully upserted 12 employee records
+2025-06-27 08:06:08,949 Loaded 12 Employee records
+2025-06-27 08:06:08,949 ETL Process completed successfully
+2025-06-27 08:07:35,616 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:07:35,617 Loaded 7 SkillLevelReference records
+2025-06-27 08:07:35,624 No new bu records to insert - all records already exist
+2025-06-27 08:07:35,625 Loaded 3 BU records
+2025-06-27 08:07:35,630 No new staff_level records to insert - all records already exist
+2025-06-27 08:07:35,631 Loaded 4 Staff Level records
+2025-06-27 08:07:35,637 No new tech_group records to insert - all records already exist
+2025-06-27 08:07:35,638 Loaded 4 Tech Group records
+2025-06-27 08:07:35,642 No new skill records to insert - all records already exist
+2025-06-27 08:07:35,643 Loaded 6 Skill records
+2025-06-27 08:07:35,708 Successfully upserted 12 employee records
+2025-06-27 08:07:35,709 Loaded 12 Employee records
+2025-06-27 08:07:35,710 ETL Process completed successfully
+2025-06-27 08:08:25,678 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:08:25,678 Loaded 7 SkillLevelReference records
+2025-06-27 08:08:25,684 No new bu records to insert - all records already exist
+2025-06-27 08:08:25,685 Loaded 3 BU records
+2025-06-27 08:08:25,690 No new staff_level records to insert - all records already exist
+2025-06-27 08:08:25,690 Loaded 4 Staff Level records
+2025-06-27 08:08:25,695 No new tech_group records to insert - all records already exist
+2025-06-27 08:08:25,696 Loaded 4 Tech Group records
+2025-06-27 08:08:25,703 No new skill records to insert - all records already exist
+2025-06-27 08:08:25,703 Loaded 6 Skill records
+2025-06-27 08:08:25,778 Successfully upserted 12 employee records
+2025-06-27 08:08:25,779 Loaded 12 Employee records
+2025-06-27 08:08:25,779 ETL Process completed successfully
+2025-06-27 08:10:40,728 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:10:40,729 Loaded 7 SkillLevelReference records
+2025-06-27 08:10:40,736 Error loading data to bu: List argument must consist only of tuples or dictionaries
+2025-06-27 08:11:05,305 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:11:05,305 Loaded 7 SkillLevelReference records
+2025-06-27 08:11:05,314 Updated LastModifiedDate for 3 existing bu records
+2025-06-27 08:11:05,315 Loaded 3 BU records
+2025-06-27 08:11:05,325 Updated LastModifiedDate for 4 existing staff_level records
+2025-06-27 08:11:05,326 Loaded 4 Staff Level records
+2025-06-27 08:11:05,336 Updated LastModifiedDate for 4 existing tech_group records
+2025-06-27 08:11:05,390 Loaded 4 Tech Group records
+2025-06-27 08:11:05,395 No new skill records to insert - all records already exist
+2025-06-27 08:11:05,395 Loaded 6 Skill records
+2025-06-27 08:11:05,442 Error loading data to employee: 'CreateDate'
+2025-06-27 08:11:30,235 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:11:30,235 Loaded 7 SkillLevelReference records
+2025-06-27 08:11:30,244 Updated LastModifiedDate for 3 existing bu records
+2025-06-27 08:11:30,245 Loaded 3 BU records
+2025-06-27 08:11:30,255 Updated LastModifiedDate for 4 existing staff_level records
+2025-06-27 08:11:30,256 Loaded 4 Staff Level records
+2025-06-27 08:11:30,266 Updated LastModifiedDate for 4 existing tech_group records
+2025-06-27 08:11:30,268 Loaded 4 Tech Group records
+2025-06-27 08:11:30,273 No new skill records to insert - all records already exist
+2025-06-27 08:11:30,273 Loaded 6 Skill records
+2025-06-27 08:11:30,346 Successfully upserted 12 employee records
+2025-06-27 08:11:30,347 Loaded 12 Employee records
+2025-06-27 08:11:30,347 ETL Process completed successfully
+2025-06-27 08:18:25,960 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:18:25,960 Loaded 7 SkillLevelReference records
+2025-06-27 08:18:25,974 Successfully inserted 3 new bu records
+2025-06-27 08:18:25,975 Loaded 3 BU records
+2025-06-27 08:18:25,985 Successfully inserted 4 new staff_level records
+2025-06-27 08:18:25,986 Loaded 4 Staff Level records
+2025-06-27 08:18:25,995 Successfully inserted 4 new tech_group records
+2025-06-27 08:18:25,997 Loaded 4 Tech Group records
+2025-06-27 08:18:26,007 Successfully inserted 6 new skill records
+2025-06-27 08:18:26,008 Loaded 6 Skill records
+2025-06-27 08:18:26,050 Successfully loaded 12 employee records (first time)
+2025-06-27 08:18:26,051 Loaded 12 Employee records
+2025-06-27 08:18:26,051 ETL Process completed successfully
+2025-06-27 08:19:48,276 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:19:48,277 Loaded 7 SkillLevelReference records
+2025-06-27 08:19:48,285 Updated LastModifiedDate for 3 existing bu records
+2025-06-27 08:19:48,286 Loaded 3 BU records
+2025-06-27 08:19:48,295 Updated LastModifiedDate for 4 existing staff_level records
+2025-06-27 08:19:48,296 Loaded 4 Staff Level records
+2025-06-27 08:19:48,305 Updated LastModifiedDate for 4 existing tech_group records
+2025-06-27 08:19:48,306 Loaded 4 Tech Group records
+2025-06-27 08:19:48,310 No new skill records to insert - all records already exist
+2025-06-27 08:19:48,311 Loaded 6 Skill records
+2025-06-27 08:19:48,386 Successfully upserted 12 employee records
+2025-06-27 08:19:48,388 Loaded 12 Employee records
+2025-06-27 08:19:48,389 ETL Process completed successfully
+2025-06-27 08:52:54,832 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-27 08:52:54,832 Loaded 7 SkillLevelReference records
+2025-06-27 08:52:54,849 Successfully inserted 3 new bu records
+2025-06-27 08:52:54,850 Loaded 3 BU records
+2025-06-27 08:52:54,861 Successfully inserted 4 new staff_level records
+2025-06-27 08:52:54,862 Loaded 4 Staff Level records
+2025-06-27 08:52:54,874 Successfully inserted 4 new tech_group records
+2025-06-27 08:52:54,875 Loaded 4 Tech Group records
+2025-06-27 08:52:54,889 Successfully inserted 6 new skill records
+2025-06-27 08:52:54,890 Loaded 6 Skill records
+2025-06-27 08:52:54,940 Successfully loaded 12 employee records (first time)
+2025-06-27 08:52:54,942 Loaded 12 Employee records
+2025-06-27 08:52:54,942 ETL Process completed successfully
+2025-06-27 08:56:59,764 \U0001f3af Running complete ETL pipeline
+2025-06-27 08:56:59,764 \U0001f680 Starting Master ETL Pipeline...
+2025-06-27 08:56:59,764 \U0001f4c5 Pipeline start time: 2025-06-27 08:56:59.764137
+2025-06-27 08:56:59,764 \u23ed\ufe0f Skipping Staging to NDS ETL (skip_staging_to_nds=True)
+2025-06-27 08:56:59,764 
+============================================================
+2025-06-27 08:56:59,764 \U0001f4cb PHASE 2: COMPLETE NDS DATA LOADING
+2025-06-27 08:56:59,764 ============================================================
+2025-06-27 08:56:59,764 \U0001f4cb Loading complete NDS data (timesheet, project, allocations)...
+2025-06-27 08:56:59,783 \U0001f4ca Current NDS status:
+2025-06-27 08:56:59,784 \U0001f4ca Checking NDS data status...
+2025-06-27 08:57:00,004   employee: 12 records
+2025-06-27 08:57:00,008   bu: 3 records
+2025-06-27 08:57:00,010   staff_level: 4 records
+2025-06-27 08:57:00,013   tech_group: 4 records
+2025-06-27 08:57:00,015   skill: 6 records
+2025-06-27 08:57:00,018   project: 4 records
+2025-06-27 08:57:00,019   timesheet: 1,104 records
+2025-06-27 08:57:00,021   project_allocation: 20 records
+2025-06-27 08:57:00,022   training_course: 3 records
+2025-06-27 08:57:00,024   training_enrollment: 18 records
+2025-06-27 08:57:00,026   training_result: 13 records
+2025-06-27 08:57:00,027 \U0001f504 Starting to load missing NDS data...
+2025-06-27 08:57:00,027 \U0001f4cb Loading project data...
+2025-06-27 08:57:00,028 \u26a0\ufe0f Projects already exist (4 records), skipping project load
+2025-06-27 08:57:00,028 \u23f0 Loading timesheet data...
+2025-06-27 08:57:00,337 \u2705 Generated 552 timesheet records
+2025-06-27 08:57:00,338 \U0001f4ca Loading project allocation data...
+2025-06-27 08:57:00,352 \u274c Error loading NDS data: (pyodbc.IntegrityError) ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Violation of UNIQUE KEY constraint 'UQ_project_allocation'. Cannot insert duplicate key in object 'dbo.project_allocation'. The duplicate key value is (1, 4, 2025-05-28). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The statement has been terminated. (3621)")
+[SQL: 
+                INSERT INTO project_allocation (
+                    EmployeeKey, ProjectKey, start_date, end_date,
+                    allocation_percent, planned_hours, status,
+                    CreateDate, LastModifiedDate
+                ) VALUES (
+                    ?, ?, ?, ?,
+                    ?, ?, ?,
+                    GETDATE(), GETDATE()
+                )
+                ]
+[parameters: (1, 4, datetime.date(2025, 5, 28), datetime.date(2025, 8, 26), 37, 59.2, 'Active')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-06-27 08:57:00,352 \u274c Complete NDS loading failed: (pyodbc.IntegrityError) ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Violation of UNIQUE KEY constraint 'UQ_project_allocation'. Cannot insert duplicate key in object 'dbo.project_allocation'. The duplicate key value is (1, 4, 2025-05-28). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The statement has been terminated. (3621)")
+[SQL: 
+                INSERT INTO project_allocation (
+                    EmployeeKey, ProjectKey, start_date, end_date,
+                    allocation_percent, planned_hours, status,
+                    CreateDate, LastModifiedDate
+                ) VALUES (
+                    ?, ?, ?, ?,
+                    ?, ?, ?,
+                    GETDATE(), GETDATE()
+                )
+                ]
+[parameters: (1, 4, datetime.date(2025, 5, 28), datetime.date(2025, 8, 26), 37, 59.2, 'Active')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-06-27 08:57:00,352 \U0001f4a5 Master ETL Pipeline failed: (pyodbc.IntegrityError) ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Violation of UNIQUE KEY constraint 'UQ_project_allocation'. Cannot insert duplicate key in object 'dbo.project_allocation'. The duplicate key value is (1, 4, 2025-05-28). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The statement has been terminated. (3621)")
+[SQL: 
+                INSERT INTO project_allocation (
+                    EmployeeKey, ProjectKey, start_date, end_date,
+                    allocation_percent, planned_hours, status,
+                    CreateDate, LastModifiedDate
+                ) VALUES (
+                    ?, ?, ?, ?,
+                    ?, ?, ?,
+                    GETDATE(), GETDATE()
+                )
+                ]
+[parameters: (1, 4, datetime.date(2025, 5, 28), datetime.date(2025, 8, 26), 37, 59.2, 'Active')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-06-27 08:57:00,352 \U0001f4a5 Pipeline failed: (pyodbc.IntegrityError) ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Violation of UNIQUE KEY constraint 'UQ_project_allocation'. Cannot insert duplicate key in object 'dbo.project_allocation'. The duplicate key value is (1, 4, 2025-05-28). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The statement has been terminated. (3621)")
+[SQL: 
+                INSERT INTO project_allocation (
+                    EmployeeKey, ProjectKey, start_date, end_date,
+                    allocation_percent, planned_hours, status,
+                    CreateDate, LastModifiedDate
+                ) VALUES (
+                    ?, ?, ?, ?,
+                    ?, ?, ?,
+                    GETDATE(), GETDATE()
+                )
+                ]
+[parameters: (1, 4, datetime.date(2025, 5, 28), datetime.date(2025, 8, 26), 37, 59.2, 'Active')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-06-28 09:32:51,727 Successfully loaded 7 records to SkillLevelReference table (deleted and inserted)
+2025-06-28 09:32:51,728 Loaded 7 SkillLevelReference records
+2025-06-28 09:32:51,739 Updated LastModifiedDate for 3 existing bu records
+2025-06-28 09:32:51,741 Loaded 3 BU records
+2025-06-28 09:32:51,752 Updated LastModifiedDate for 4 existing staff_level records
+2025-06-28 09:32:51,753 Loaded 4 Staff Level records
+2025-06-28 09:32:51,764 Updated LastModifiedDate for 4 existing tech_group records
+2025-06-28 09:32:51,766 Loaded 4 Tech Group records
+2025-06-28 09:32:51,772 No new skill records to insert - all records already exist
+2025-06-28 09:32:51,774 Loaded 6 Skill records
+2025-06-28 09:32:51,827 Error loading data to employee: (pyodbc.IntegrityError) ('23000', '[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The DELETE statement conflicted with the REFERENCE constraint "FK_project_allocation_employee". The conflict occurred in database "NdsEdwDB", table "dbo.project_allocation", column \'EmployeeKey\'. (547) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The statement has been terminated. (3621)')
+[SQL: DELETE FROM employee WHERE employee_id IN ('NV001', 'NV002', 'NV003', 'NV004', 'NV005', 'NV006', 'NV007', 'NV008', 'NV009', 'NV010', 'NV011', 'NV012')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)

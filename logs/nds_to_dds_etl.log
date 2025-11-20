@@ -1,0 +1,7 @@
+2025-06-27 08:56:39,771 - INFO -   dim_employee: 12 records
+2025-06-27 08:56:39,772 - INFO -   dim_project: 5 records
+2025-06-27 08:56:39,772 - INFO -   dim_skill: 6 records
+2025-06-27 08:56:39,772 - INFO -   dim_training_course: 3 records
+2025-06-27 08:56:39,772 - INFO -   fact_employee_utilization: 0 records
+2025-06-27 08:56:39,772 - INFO -   fact_employee_skill: 0 records
+2025-06-27 08:56:39,773 - INFO -   fact_training_result: 0 records
